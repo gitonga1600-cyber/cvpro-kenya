@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CVPro Kenya | Professional CV Builder</title>
+<style>
+:root{--ink:#172033;--muted:#64748b;--line:#dce3ec;--blue:#2457c5;--pale:#f3f6fb;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:#eef2f7;color:var(--ink);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:#14213d;color:#fff;padding:17px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header h1{font-size:19px;margin:0}header p{margin:3px 0 0;color:#cbd5e1;font-size:12px}
+button,select,input,textarea{font:inherit}button{border:0;border-radius:8px;padding:9px 13px;cursor:pointer;font-weight:650}
+.primary{background:var(--blue);color:white}.secondary{background:#e8eef9;color:#20345f}.ghost{background:transparent;color:inherit;border:1px solid var(--line)}.danger{color:#a32626;background:#fff0f0}
+.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.app{display:grid;grid-template-columns:minmax(330px,430px) minmax(0,1fr);gap:18px;padding:18px;max-width:1600px;margin:auto;align-items:start}
+.panel{background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:0 4px 18px #1720330a;overflow:hidden}
+.panel-head{padding:15px 17px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.panel-head h2{font-size:16px;margin:0}.panel-body{padding:16px}
+.field{margin-bottom:12px}.field label{display:block;font-size:12px;font-weight:700;color:#475569;margin-bottom:5px}
+input,textarea,select{width:100%;border:1px solid #cbd5e1;border-radius:7px;padding:9px 10px;background:#fff;color:var(--ink);outline:none}
+input:focus,textarea:focus,select:focus{border-color:#4775d1;box-shadow:0 0 0 3px #2457c51a}
+textarea{min-height:78px;resize:vertical}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+details{border:1px solid var(--line);border-radius:9px;margin-bottom:10px;background:#fff}
+summary{padding:12px 13px;font-weight:750;cursor:pointer;display:flex;justify-content:space-between;list-style:none}
+summary::-webkit-details-marker{display:none}.section-content{padding:0 13px 13px}
+.entry{border-top:1px solid #edf0f5;padding:12px 0;position:relative}.entry:first-child{border-top:0}
+.entry-actions{display:flex;gap:6px;justify-content:flex-end;margin-top:7px}
+.small{font-size:11px;color:var(--muted)}.section-tools{display:flex;gap:5px;align-items:center}
+.preview-wrap{padding:18px;background:#dfe5ed;min-height:700px;overflow:auto}
+.cv-page{width:210mm;min-height:297mm;margin:0 auto 18px;background:#fff;padding:18mm 18mm 17mm;box-shadow:0 5px 22px #17203322;color:#202938;overflow-wrap:anywhere;word-break:normal}
+.cv-page h1{font-size:25pt;line-height:1.12;margin:0 0 5px;letter-spacing:-.5px;color:#172033}
+.cv-contact{font-size:9.5pt;color:#536174;margin-bottom:17px;display:flex;flex-wrap:wrap;gap:4px 12px}
+.cv-contact span:not(:empty):before{content:""}
+.cv-section{margin:0 0 14px;break-inside:auto}
+.cv-section h2{font-size:11pt;text-transform:uppercase;letter-spacing:1.1px;border-bottom:1px solid #8793a5;padding-bottom:4px;margin:0 0 7px;color:#263b5b}
+.cv-entry{margin:0 0 8px;break-inside:avoid}
+.cv-entry-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.cv-entry strong{font-size:10.3pt}.cv-date{font-size:9pt;color:#536174;white-space:normal;text-align:right}
+.cv-sub{font-size:9.5pt;color:#46546a;font-style:italic;margin:1px 0}
+.cv-desc{font-size:9.5pt;white-space:pre-line;margin:3px 0 0}
+.cv-summary{font-size:9.7pt;white-space:pre-line}
+.cv-skills{font-size:9.5pt}
+.template-experienced .cv-section h2{color:#1d426f}
+.template-academic .cv-section h2{color:#314f43}
+.template-academic .cv-page{font-family:Georgia,"Times New Roman",serif}
+.template-academic .cv-page h1{font-family:Georgia,"Times New Roman",serif}
+.template-graduate .cv-page h1{color:#2457c5}
+.preview-note{font-size:12px;color:#526176;margin:0 0 10px;text-align:center}
+.mobile-tabs{display:none}
+@media(max-width:900px){.app{grid-template-columns:1fr;padding:10px}.mobile-tabs{display:flex;gap:7px;padding:10px;background:#fff;border-bottom:1px solid var(--line)}.mobile-tabs button{flex:1}.editor-panel,.preview-panel{display:none}.show-editor .editor-panel,.show-preview .preview-panel{display:block}.preview-wrap{padding:10px}.cv-page{width:100%;min-height:0;padding:28px 24px;box-shadow:0 2px 12px #17203318}.toolbar .hide-mobile{display:none}}
+@media print{
+ @page{size:A4;margin:0}
+ body{background:#fff!important}.app{display:block;padding:0;margin:0;max-width:none}.editor-panel,header,.mobile-tabs,.preview-note,.panel-head,.toolbar,.no-print{display:none!important}
+ .preview-panel,.panel,.preview-wrap{display:block!important;border:0;box-shadow:none;background:#fff;padding:0;margin:0;overflow:visible}
+ .cv-page{width:auto;min-height:0;margin:0;padding:16mm 18mm 16mm;box-shadow:none;overflow:visible}
+ .cv-section,.cv-entry{break-inside:avoid}
+ .cv-section h2{break-after:avoid}
+}
+@media(max-width:480px){.grid2{grid-template-columns:1fr}.cv-page{padding:22px 18px}.cv-entry-head{display:block}.cv-date{text-align:left}}
+</style>
+</head>
+<body class="show-editor">
+<header>
+ <div><h1>CVPro Kenya</h1><p>Professional CVs made simple · Built for Kenyan job seekers</p></div>
+ <div class="toolbar"><button class="secondary" id="sampleBtn">Load layout test</button><button class="secondary" id="resetBtn">Clear CV</button><button class="primary" id="printBtn">Print / Save PDF</button></div>
+</header>
+<div class="mobile-tabs"><button class="secondary" id="editTab">Edit details</button><button class="secondary" id="previewTab">Preview CV</button></div>
+<main class="app">
+ <section class="panel editor-panel">
+  <div class="panel-head"><h2>CV information</h2><span class="small">Changes update preview</span></div>
+  <div class="panel-body">
+   <div class="field"><label for="template">CV template</label><select id="template"><option value="graduate">Recent graduate</option><option value="experienced">Experienced professional</option><option value="academic">Academic & research</option></select></div>
+   <details open><summary>Personal information</summary><div class="section-content">
+    <div class="grid2"><div class="field"><label>Full name</label><input id="name" placeholder="Your full name"></div><div class="field"><label>Professional title</label><input id="headline" placeholder="e.g. Graduate Teacher"></div></div>
+    <div class="grid2"><div class="field"><label>Email</label><input id="email" type="email" placeholder="name@example.com"></div><div class="field"><label>Phone</label><input id="phone" placeholder="+254 7XX XXX XXX"></div></div>
+    <div class="grid2"><div class="field"><label>Location</label><input id="location" placeholder="City, Country"></div><div class="field"><label>LinkedIn / portfolio</label><input id="link" placeholder="URL"></div></div>
+   </div></details>
+   <details open><summary>Professional summary</summary><div class="section-content"><div class="field"><label>Short professional profile</label><textarea id="summary" placeholder="Write a factual 2–4 sentence overview of your experience, strengths and career focus."></textarea></div></div></details>
+   <div id="sections"></div>
+   <div class="field"><label for="addSection">Add a section</label><div class="grid2"><select id="addSection"></select><button class="secondary" id="addSectionBtn">Add section</button></div></div>
+   <p class="small">Designed with Kenyan job seekers in mind. Use +254 phone formatting where appropriate, and tailor your CV to each vacancy. Tip: Use concise descriptions, dates and evidence. Only include information that is accurate and that you can discuss confidently.</p>
+  </div>
+ </section>
+ <section class="panel preview-panel">
+  <div class="panel-head"><h2>Live A4 preview</h2><span class="small">Selectable text · ATS-friendly</span></div>
+  <div class="preview-wrap"><p class="preview-note">CVPro Kenya · A4 preview · Print or save as PDF from your browser.</p><div id="cv" class="cv-page template-graduate"></div></div>
+ </section>
+</main>
+<footer style="text-align:center;padding:10px 16px 22px;color:#64748b;font-size:11px">CVPro Kenya · Prototype v1.0 · Your CV data is stored locally in this browser session.</footer>
+<script>
+const definitions={
+ education:{title:"Education",fields:[["qualification","Qualification / degree"],["institution","Institution"],["date","Dates"],["detail","Relevant details / results"]]},
+ employment:{title:"Employment history",fields:[["role","Job title"],["organisation","Employer"],["date","Dates"],["detail","Responsibilities and achievements"]]},
+ skills:{title:"Technical skills",fields:[["items","Skills (separate with commas)"]]},
+ certifications:{title:"Certifications",fields:[["name","Certification"],["issuer","Issuing organisation"],["date","Date / validity"]]},
+ research:{title:"Research experience",fields:[["title","Research title / topic"],["institution","Institution / supervisor"],["date","Dates"],["detail","Methods, contribution or findings"]]},
+ publications:{title:"Publications",fields:[["title","Publication title"],["source","Journal / publisher / conference"],["date","Year / date"],["detail","Authors, DOI or link"]]},
+ projects:{title:"Projects",fields:[["title","Project name"],["date","Dates"],["detail","Description and contribution"]]},
+ awards:{title:"Awards",fields:[["name","Award"],["issuer","Awarding body"],["date","Date"],["detail","Context"]]},
+ memberships:{title:"Professional memberships",fields:[["name","Association / body"],["date","Membership / dates"],["detail","Grade or contribution"]]}
+};
+const defaultOrder=["education","employment","skills","certifications","research","publications","projects","awards","memberships"];
+let order=["education","employment","skills","certifications","research","publications","projects","awards","memberships"];
+let data={};Object.keys(definitions).forEach(k=>data[k]=[]);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function entryForm(key,item,index){return `<div class="entry" data-key="${key}" data-index="${index}"><div class="grid2">${definitions[key].fields.map(([f,l])=>`<div class="field"><label>${esc(l)}</label>${f==="detail"||f==="items"?`<textarea data-field="${f}" placeholder="${esc(l)}">${esc(item[f]||"")}</textarea>`:`<input data-field="${f}" value="${esc(item[f]||"")}" placeholder="${esc(l)}">`}</div>`).join("")}</div><div class="entry-actions"><button class="ghost" data-move="-1" title="Move up">↑</button><button class="ghost" data-move="1" title="Move down">↓</button><button class="danger" data-remove>Remove</button></div></div>`}
+function renderEditors(){
+ $("sections").innerHTML=order.map(k=>`<details open data-section="${k}"><summary><span>${definitions[k].title}</span><span class="section-tools"><button class="ghost" data-add="${k}" type="button">+ Entry</button><button class="ghost" data-up="${k}" type="button">↑</button><button class="ghost" data-down="${k}" type="button">↓</button></span></summary><div class="section-content">${data[k].map((x,i)=>entryForm(k,x,i)).join("")}<p class="small">${data[k].length?"Edit entries above.":"No entries yet. Add an entry when you have information to include."}</p></div></details>`).join("");
+ $("addSection").innerHTML=Object.keys(definitions).filter(k=>!order.includes(k)).map(k=>`<option value="${k}">${definitions[k].title}</option>`).join("");
+ if(!$("addSection").options.length)$("addSection").innerHTML='<option value="">All sections are already present</option>';
+}
+function getPersonal(){return ["name","headline","email","phone","location","link","summary"].reduce((a,k)=>(a[k]=$(k).value,a),{})}
+function nonempty(o){return Object.values(o).some(v=>String(v||"").trim())}
+function renderCV(){
+ const p=getPersonal(),cv=$("cv");cv.className="cv-page template-"+$("template").value;
+ let contact=[p.email,p.phone,p.location,p.link].filter(Boolean).map(esc).join(" <span>•</span> ");
+ let html=`<h1>${esc(p.name||"Your Name")}</h1>${p.headline?`<div class="cv-sub">${esc(p.headline)}</div>`:""}<div class="cv-contact">${contact}</div>`;
+ if(p.summary.trim())html+=`<section class="cv-section"><h2>Professional Summary</h2><div class="cv-summary">${esc(p.summary)}</div></section>`;
+ order.forEach(k=>{
+  const entries=data[k].filter(nonempty);if(!entries.length)return;
+  html+=`<section class="cv-section"><h2>${definitions[k].title}</h2>`;
+  if(k==="skills"){const vals=entries.flatMap(e=>(e.items||"").split(/[,;\n]/).map(s=>s.trim()).filter(Boolean));if(vals.length)html+=`<div class="cv-skills">${vals.map(esc).join(" • ")}</div>`;}
+  else entries.forEach(e=>{
+   const main=e.role||e.qualification||e.title||e.name||e.project||e.award||e.organisation||"";
+   const sub=e.organisation||e.institution||e.issuer||e.source||"";
+   const date=e.date||"";
+   const detail=e.detail||"";
+   html+=`<div class="cv-entry"><div class="cv-entry-head"><strong>${esc(main)}</strong><span class="cv-date">${esc(date)}</span></div>${sub?`<div class="cv-sub">${esc(sub)}</div>`:""}${detail?`<div class="cv-desc">${esc(detail)}</div>`:""}</div>`;
+  });
+  html+="</section>";
+ });
+ cv.innerHTML=html;
+}
+function refresh(){renderEditors();renderCV()}
+$("sections").addEventListener("input",e=>{const box=e.target.closest(".entry");if(!box)return;const {key,index}=box.dataset;data[key][+index][e.target.dataset.field]=e.target.value;renderCV()});
+$("sections").addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.add){data[b.dataset.add].push({});refresh();return}
+ if(b.dataset.remove!==undefined){const box=b.closest(".entry");data[box.dataset.key].splice(+box.dataset.index,1);refresh();return}
+ if(b.dataset.move){const box=b.closest(".entry"),arr=data[box.dataset.key],i=+box.dataset.index,j=i+ +b.dataset.move;if(j>=0&&j<arr.length){[arr[i],arr[j]]=[arr[j],arr[i]];refresh()}return}
+ if(b.dataset.up||b.dataset.down){const k=b.dataset.up||b.dataset.down,i=order.indexOf(k),j=i+(b.dataset.up?-1:1);if(j>=0&&j<order.length){[order[i],order[j]]=[order[j],order[i]];refresh()}}
+});
+$("addSectionBtn").onclick=()=>{const k=$("addSection").value;if(k&&!order.includes(k)){order.push(k);refresh()}};
+["name","headline","email","phone","location","link","summary","template"].forEach(id=>$(id).addEventListener("input",renderCV));
+$("printBtn").onclick=()=>window.print();
+$("resetBtn").onclick=()=>{if(!confirm("Clear all CV information? This cannot be undone."))return;["name","headline","email","phone","location","link","summary"].forEach(id=>$(id).value="");Object.keys(data).forEach(k=>data[k]=[]);order=[...defaultOrder];$("template").value="graduate";refresh()};
+$("sampleBtn").onclick=()=>{
+ if(!confirm("Load clearly fictional layout-test content? This replaces the current entries."))return;
+ $("name").value="Alex Example";$("headline").value="Graduate Researcher";$("email").value="alex@example.com";$("phone").value="+254 700 000 000";$("location").value="Nairobi, Kenya";$("link").value="example.com";
+ $("summary").value="Sample content for checking page flow and typography. Replace every example with your own verified information before using this CV.";
+ Object.keys(data).forEach(k=>data[k]=[]);
+ data.education=[{qualification:"Bachelor of Education",institution:"Example University",date:"2022–2026",detail:"Sample qualification entry for layout testing."}];
+ data.employment=[{role:"Teaching Practice Student",organisation:"Example School",date:"Jan–Mar 2026",detail:"Sample description. Add your actual responsibilities and outcomes here."}];
+ data.publications=[{title:"A deliberately long sample publication title used to test line wrapping and ensure that long academic titles remain readable without overlapping other content",source:"Example Journal",date:"2026",detail:"Fictional sample citation; replace with a real publication if applicable."},{title:"Another sample publication",source:"Example Proceedings",date:"2025",detail:"Second sample item to help test multi-page flow."}];
+ data.projects=[{title:"Sample Curriculum Project",date:"2025",detail:"A sample project description with enough text to help test the page layout. Add factual details only."},{title:"Sample Community Learning Project",date:"2024",detail:"This is placeholder content for pagination testing."}];
+ data.awards=[{name:"Sample Academic Recognition",issuer:"Example Institution",date:"2025",detail:"Fictional test entry."}];
+ data.research=[{title:"Sample classroom-based research",institution:"Example University",date:"2025",detail:"Fictional test entry describing a research topic and method."}];
+ data.certifications=[{name:"Sample Professional Certificate",issuer:"Example Provider",date:"2025"}];
+ data.memberships=[{name:"Example Professional Association",date:"2025–Present",detail:"Fictional membership entry."}];
+ // Skills deliberately left empty to verify automatic omission.
+ order=[...defaultOrder];$("template").value="academic";refresh();
+ alert("Layout test loaded: the skills section is empty, and the publication title is intentionally long. Use Print / Save PDF to inspect page breaks. All sample details are fictional.");
+};
+function mobileMode(mode){document.body.classList.toggle("show-editor",mode==="editor");document.body.classList.toggle("show-preview",mode==="preview")}
+$("editTab").onclick=()=>mobileMode("editor");$("previewTab").onclick=()=>mobileMode("preview");
+refresh();
+</script>
+</body>
+</html>
